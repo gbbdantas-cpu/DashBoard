@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>NexPage CRM</title>
+<script>
+/* O GitHub Pages só conhece a página inicial: as telas internas voltam para ela, que abre o endereço pedido. */
+(function () {
+  var p = location.pathname, projeto = /\.github\.io$/.test(location.hostname) || location.hostname === 'localhost', base = projeto ? '/' + p.split('/')[1] + '/' : '/';
+  location.replace(base + '?abrir=' + encodeURIComponent('/' + p.slice(base.length) + location.search));
+})();
+</script>
+</head>
+<body><noscript>O CRM precisa de JavaScript para funcionar.</noscript></body>
+</html>
