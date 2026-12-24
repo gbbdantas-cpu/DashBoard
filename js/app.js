@@ -1,6 +1,7 @@
 import { buscar, baixarDaApi, semBase, comBase, caminhoAtual, enderecos, RAIZ } from './ponte.js';
 /* Estrutura do CRM: entrada, menu lateral, rotas, busca global e atualização automática. */
 import { $, $$, h, ic, por, api, E, Falha, aviso, tentar, campo, lerForm, mostrarFalha, esqueleto, vazio, foto, lugar, mudou, pode } from './nucleo.js';
+import { oferecerLeads } from './leads-protegidos.js';
 import { telaLeads } from './leads.js';
 import { abrirLead, novoLead } from './detalhe.js';
 import { telaPainel } from './painel.js';
@@ -130,7 +131,7 @@ addEventListener('sessao-encerrada', () => { if (E.base) { telaEntrada({ configu
 // Arquivo solto fora de uma área de importação não pode abrir no lugar do CRM.
 for (const t of ['dragover', 'drop']) addEventListener(t, (e) => { if (!e.defaultPrevented && [...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); e.dataTransfer.dropEffect = 'none'; } });
 
-async function comecar() { E.base = await api('GET', '/base'); E.revisao = E.base.revisao; estrutura(); await mostrar(); }
+async function comecar() { E.base = await api('GET', '/base'); E.revisao = E.base.revisao; estrutura(); await mostrar(); oferecerLeads(); }
 (async () => {
   try { const s = await api('GET', '/sessao'); if (s.usuario) await comecar(); else telaEntrada(s); }
   catch (e) { por($('#app'), h`<main class="entrada"><h1>O CRM não respondeu</h1><p>${e.message}</p><button class="btn pri" type="button">Tentar de novo</button></main>`); $('.entrada .btn').onclick = () => location.reload(); }
