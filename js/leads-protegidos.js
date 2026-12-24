@@ -18,8 +18,9 @@ async function carregarTudo(chave) {
   return `Leads carregados: ${plural(r.empresas, 'empresa', 'empresas')}`;
 }
 async function somar(chave) {
-  const l = await api('POST', '/importar/ler?nome=OpenStreetMap.xlsx', await abrirCofre('novos.bin', chave));
-  const r = await apiFluxo('/importar/gravar', { fontes: l.folhas.map((f) => ({ id: l.id, folha: f.indice, mapa: f.mapa })), segmento_id: null }, () => {});
+  const partes = Number((await versao()).split(' ')[1]), fontes = []; if (!partes) throw new Falha('Não foi possível baixar os leads. Confira a internet e tente de novo.', 0);
+  for (let i = 1; i <= partes; i++) { const l = await api('POST', `/importar/ler?nome=OpenStreetMap-${i}.xlsx`, await abrirCofre(`novos-${i}.bin`, chave)); fontes.push(...l.folhas.map((f) => ({ id: l.id, folha: f.indice, mapa: f.mapa }))); }
+  const r = await apiFluxo('/importar/gravar', { fontes, segmento_id: null }, () => {});
   return r.novas ? `${plural(r.novas, 'empresa nova', 'empresas novas')} no seu CRM` : 'Seu CRM já tinha todas as empresas';
 }
 export function trazerLeads() {

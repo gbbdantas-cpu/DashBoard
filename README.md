@@ -3,7 +3,7 @@
 Edição do NexPage CRM que roda inteira no navegador, hospedada no GitHub Pages.
 
 - Os dados ficam só no navegador de quem usa. Nada do que é feito no CRM é enviado para este repositório nem para outro servidor.
-- `leads.bin` e `novos.bin` trazem leads cifrados (AES-256-GCM). Só abrem com a chave, que não está aqui.
+- `leads.bin` e `novos-N.bin` trazem leads cifrados (AES-256-GCM). Só abrem com a chave, que não está aqui.
 - Parte dos leads vem do OpenStreetMap, © colaboradores do OpenStreetMap, licença ODbL: https://www.openstreetmap.org/copyright
 - Cada navegador e cada aparelho tem os próprios dados e a própria conta. Não há sincronização.
 - Limpar os dados do site apaga tudo. Baixe cópias em **Configurações**, **Cópias de segurança**.
